@@ -1,15 +1,16 @@
-# Two puzzle proofs for Livio Zucca's polyforms
+# Two puzzles by Livio Zucca
 
 | Problem | Result | Scope |
 |---|---|---|
 | [Big Pizza](https://www.iread.it/lz/polymultiforms.html) | An exact tiling of the inner dodecagon with all 86 pieces | Pieces may be turned over. |
+| [Big Pizza · no turnovers](big-pizza/no-flips.md) | Impossible for either inventory. Every solution requires an odd number of turnovers. | Arbitrary rotations and translations are allowed. |
 | [Break & Paste Dominoes, BP2a](https://www.iread.it/lz/polymultiforms3.html) | No tiling of the 4 × 8 rectangle with all 16 pieces | Each irregular fracture must meet its exact complement. Turnovers are allowed. |
 
 These are AI-assisted constructions, arguments, and verification programs. The puzzles are due to Livio Zucca. This note makes no claim to priority, acceptance or a prize.
 
-**中文摘要**　Big Pizza 在允许翻面的规则下有完整拼法。BP2a 在断口只能与精确互补断口配对的规则下无解，即使允许翻面也成立。换用允许额外对接的切口，结论需要重审。两题均使用了 AI 辅助，奖金及首解资格由出题方判断。
+**中文摘要**　Big Pizza 在允许翻面的规则下有完整拼法。[禁止翻面时，两版均无解](big-pizza/no-flips.md)，且任何完整解都必须翻奇数件。BP2a 在断口只能与精确互补断口配对的规则下无解，即使允许翻面也成立。换用允许额外对接的切口，结论需要重审。两题均使用了 AI 辅助，奖金及首解资格由出题方判断。
 
-## Reproduce both results
+## Reproduce the checks
 
 With Python 3.10 or newer, run the following from this directory. No network access, search logs, or third-party packages are needed.
 
@@ -17,9 +18,11 @@ With Python 3.10 or newer, run the following from this directory. No network acc
 python3 run.py
 ```
 
-The script compares the CSV and JSON coordinates, runs two geometric checks, computes the 4 × 8 result in two ways, and checks the solvable 4 × 7 control. The original puzzle images are linked for comparison and are not bundled.
+The script compares the CSV and JSON coordinates, runs two geometric checks, verifies both handedness counts, computes the 4 × 8 result in two ways, and checks the solvable 4 × 7 control. The original puzzle images are linked for comparison and are not bundled.
 
 ## Big Pizza
+
+[Why turnovers are necessary · 禁翻面无解证明](big-pizza/no-flips.md) · [Parity check](big-pizza/no_flips.py)
 
 ![Numbered layout of all 86 pieces](big-pizza/layout.svg)
 

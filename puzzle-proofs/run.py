@@ -30,6 +30,8 @@ def main():
         raise ValueError("Triangle verification failed")
     if run(PIZZA, "crosscheck.py") != "EXACT TILING":
         raise ValueError("Section verification failed")
+    if run(PIZZA, "no_flips.py") != "PARITY INPUTS VERIFIED":
+        raise ValueError("Parity input verification failed")
     print("BP2a. Two 4 x 8 checks and a 4 x 7 positive control.", flush=True)
     if json.loads(run(BP, "short.py")) != [1,216,786,5028,17616,44310,56362,26312,0]:
         raise ValueError("Unexpected row counts")
